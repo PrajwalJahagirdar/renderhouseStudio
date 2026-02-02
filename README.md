@@ -159,6 +159,52 @@ config = RenderConfig.for_instagram_post()
 config = RenderConfig.for_web(width=1200, height=1200)
 ```
 
+## Web Interface
+
+RenderHouse Studio includes a web-based interface built with React.
+
+### Running the Web App
+
+**1. Start the API server:**
+```bash
+# From the project root
+python -m renderhouse.api
+# Or with uvicorn for development
+uvicorn renderhouse.api:app --reload --port 8000
+```
+
+**2. Start the React frontend:**
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+**3. Open your browser:**
+Navigate to `http://localhost:5173`
+
+### Web API Endpoints
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/health` | GET | Health check and Blender status |
+| `/api/presets` | GET | Get available render presets |
+| `/api/upload` | POST | Upload product image |
+| `/api/render` | POST | Start a render job |
+| `/api/render/{job_id}` | GET | Get render job status |
+| `/api/render/{job_id}/download` | GET | Download rendered image |
+| `/api/rembg` | POST | Remove background only |
+| `/api/jobs` | GET | List all render jobs |
+
+### Web Interface Features
+
+- Drag-and-drop image upload
+- Real-time render progress tracking
+- Configurable render settings (resolution, quality, format)
+- Preset support (Instagram Story, Instagram Post, Web)
+- Render history with download links
+- Background removal preview
+
 ## Project Structure
 
 ```
@@ -169,7 +215,15 @@ renderhouse-studio/
 │   ├── background.py    # Background removal (rembg)
 │   ├── scene.py         # Blender scene setup
 │   ├── renderer.py      # Main rendering pipeline
-│   └── cli.py           # Command-line interface
+│   ├── cli.py           # Command-line interface
+│   └── api.py           # FastAPI REST API
+├── frontend/            # React frontend
+│   ├── src/
+│   │   ├── components/  # React components
+│   │   ├── services/    # API service layer
+│   │   └── styles/      # CSS styles
+│   ├── package.json
+│   └── vite.config.js
 ├── tests/
 │   ├── test_config.py
 │   └── test_background.py
